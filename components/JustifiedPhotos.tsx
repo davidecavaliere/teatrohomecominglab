@@ -134,8 +134,13 @@ export default function JustifiedPhotos({
               className='h-full'
               // Le righe piene crescono in proporzione, così il bordo destro
               // cade esatto; quelle clampate usano larghezze fisse.
+              //
+              // I fattori sono scalati perché la loro somma superi 1: con
+              // flex-grow totale sotto 1 il browser distribuisce solo quella
+              // frazione dello spazio libero, e una riga con una sola foto
+              // verticale (ratio 0.75) restava larga il 75% del contenitore.
               style={row.fill
-                ? { flexGrow: ratioOf(photo), flexBasis: 0 }
+                ? { flexGrow: ratioOf(photo) * 100, flexBasis: 0 }
                 : { width: row.height * ratioOf(photo), flexShrink: 0 }}
               imgClassName='h-full w-full object-cover transition-transform duration-700 hover:scale-[1.04]'
             />
