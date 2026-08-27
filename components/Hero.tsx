@@ -21,8 +21,7 @@ export default function Hero() {
         />
         <p className='eyebrow text-gold'>Partinico &nbsp;·&nbsp; Cinisi</p>
         <h1 className='font-display mt-6 max-w-3xl text-balance text-5xl leading-[1.05] sm:text-7xl'>
-          Il palcoscenico
-          <span className='text-gold italic'>è casa tua.</span>
+          Il palcoscenico <span className='text-gold italic'>è casa tua.</span>
         </h1>
         <p className='mt-7 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg'>
           Scuola di teatro e laboratorio permanente di ricerca espressiva. Accogliamo allievi dai 3
