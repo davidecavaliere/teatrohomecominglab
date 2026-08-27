@@ -7,6 +7,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 out=src/data/photo-sizes.ts
+# Si scrive su un temporaneo e si sposta al volo: scrivendo direttamente sul
+# file, il watcher di Vite lo legge a metà e piazza un overlay di errore di
+# sintassi che resta appiccicato finché non lo si chiude a mano.
+tmp=$(mktemp "${out}.XXXXXX")
+trap 'rm -f "$tmp"' EXIT
 
 {
   echo "// Generato da scripts/photo-sizes.sh — non modificare a mano."
@@ -20,6 +25,9 @@ out=src/data/photo-sizes.ts
     echo "  '$name': { width: ${dimensions%x*}, height: ${dimensions#*x} },"
   done
   echo "}"
-} > "$out"
+} > "$tmp"
 
-echo "$out: $(grep -c "width:" "$out") immagini"
+mv "$tmp" "$out"
+trap - EXIT
+
+echo "$out: $(grep -c "^  '" "$out") immagini"

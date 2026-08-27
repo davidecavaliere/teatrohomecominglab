@@ -78,12 +78,12 @@ export const honoraryPhotos: Photo[] = [
 
 export const pixelDiSeppiaPhotos: Photo[] = [
   {
-    src: img('pixel-seppia-1.jpg'),
-    alt: 'Pixel di Seppia 2025 - scena in scena con luci viola',
+    src: img('pixel-seppia-chitarra.jpg'),
+    alt: 'Pixel di Seppia 2025 - un attore suona la chitarra acustica sotto le luci viola',
   },
   {
-    src: img('pixel-seppia-2.jpg'),
-    alt: 'Pixel di Seppia 2025 - momento di scena in sala prove',
+    src: img('pixel-seppia-diretta.jpg'),
+    alt: 'Pixel di Seppia 2025 - la scena della diretta social, tra microfono e laptop, sotto le luci blu',
   },
 ]
 
