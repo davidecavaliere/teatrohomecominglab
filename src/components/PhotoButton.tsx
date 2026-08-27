@@ -4,9 +4,13 @@ import { useLightbox } from './Lightbox'
 type Props = {
   group: Photo[]
   index: number
-  /** Classi extra sul bottone-contenitore (span di griglia, ring, aspetto). */
+  /** Classi extra sul bottone-contenitore. */
   className?: string
-  imgClassName: string
+  /**
+   * Classi dell'immagine. Senza `aspect-*` la foto tiene le sue proporzioni
+   * naturali e non viene ritagliata: è così nelle gallerie a masonry.
+   */
+  imgClassName?: string
   width?: number
   height?: number
 }
@@ -16,7 +20,7 @@ export default function PhotoButton({
   group,
   index,
   className = '',
-  imgClassName,
+  imgClassName = 'h-auto w-full',
   width,
   height,
 }: Props) {
@@ -36,7 +40,7 @@ export default function PhotoButton({
         loading="lazy"
         width={width}
         height={height}
-        className={imgClassName}
+        className={`${imgClassName}${photo.focus ? ` ${photo.focus}` : ''}`}
       />
     </button>
   )

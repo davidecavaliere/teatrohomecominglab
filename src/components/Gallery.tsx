@@ -8,21 +8,24 @@ type Props = {
   meta?: string
   intro?: string
   photos: Photo[]
-  /** Grid classes for the photo grid, mirroring the per-section layouts. */
-  gridClass?: string
+  /** Numero di colonne del masonry per breakpoint. */
+  columnsClass?: string
   borderTop?: boolean
-  aspectClass?: string
 }
 
+/**
+ * Galleria a masonry (CSS multi-column): ogni foto conserva le sue
+ * proporzioni, così i verticali scattati col telefono non vengono tagliati
+ * per stare in una griglia orizzontale.
+ */
 export default function Gallery({
   id,
   title,
   meta,
   intro,
   photos,
-  gridClass = 'sm:grid-cols-2 lg:grid-cols-3',
+  columnsClass = 'sm:columns-2 lg:columns-3',
   borderTop = false,
-  aspectClass = 'aspect-3/2',
 }: Props) {
   return (
     <section
@@ -33,14 +36,14 @@ export default function Gallery({
       {intro ? (
         <p className="max-w-2xl text-pretty leading-relaxed text-muted-foreground">{intro}</p>
       ) : null}
-      <div className={`${intro ? 'mt-12 ' : ''}grid gap-6 ${gridClass}`}>
+      <div className={`${intro ? 'mt-12 ' : ''}columns-1 gap-6 ${columnsClass}`}>
         {photos.map((photo, index) => (
           <PhotoButton
             key={photo.src}
             group={photos}
             index={index}
-            className={photo.spanClass}
-            imgClassName={`${aspectClass} w-full object-cover transition-transform duration-700 hover:scale-[1.04]`}
+            className="mb-6 break-inside-avoid"
+            imgClassName="h-auto w-full transition-transform duration-700 hover:scale-[1.04]"
           />
         ))}
       </div>

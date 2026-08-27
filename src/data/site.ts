@@ -1,8 +1,11 @@
 export type Photo = {
   src: string
   alt: string
-  /** Extra grid classes for the wrapper (e.g. `lg:col-span-2`). */
-  spanClass?: string
+  /**
+   * Classe object-position, usata solo dalle sezioni a ritaglio fisso (le
+   * schede con didascalia): decide quale parte della foto sopravvive al crop.
+   */
+  focus?: string
 }
 
 const img = (file: string) => `${import.meta.env.BASE_URL}images/${file}`
@@ -17,6 +20,8 @@ export const hero = {
 export const labs = [
   {
     src: img('lab-kids.jpg'),
+    // 1920x1280 dentro uno slot 4/5: il crop parte dall'alto verso i volti.
+    focus: 'object-[center_35%]',
     alt: 'Laboratorio Teatro Kids',
     title: 'Teatro Kids',
     age: 'Dai 3 ai 12 anni',
@@ -24,6 +29,8 @@ export const labs = [
   },
   {
     src: img('lab-teen.jpg'),
+    // Verticale 0.63: ancorando in alto restano volto e busto.
+    focus: 'object-top',
     alt: 'Laboratorio Teatro Teen',
     title: 'Teatro Teen',
     age: 'Dai 13 ai 18 anni',
@@ -31,6 +38,8 @@ export const labs = [
   },
   {
     src: img('lab-adulti.jpg'),
+    // Orizzontale 1.50 in slot 4/5: taglio spostato verso i volti.
+    focus: 'object-[center_35%]',
     alt: 'Laboratorio Adulti & Over',
     title: 'Adulti & Over',
     age: 'Fino ai 70 anni',
@@ -48,6 +57,7 @@ export const honoraryMembers = [
   },
   {
     src: img('soci-94.jpg'),
+    focus: 'object-top',
     alt: 'Consegna della targa di socio onorario a Carlotta Proietti',
     name: 'Carlotta Proietti',
     role: 'Socia onoraria',
@@ -116,7 +126,6 @@ export const hookPhotos: Photo[] = [
   {
     src: img('hook-1.jpg'),
     alt: 'Hook 2026 - due fatine in scena sotto le luci di scena',
-    spanClass: 'lg:col-span-2',
   },
   {
     src: img('hook-2.jpg'),
@@ -140,7 +149,6 @@ export const cinisiPhotos: Photo[] = [
   {
     src: img('cinisi-2.jpg'),
     alt: 'Consegna degli attestati sul palco della sede di Cinisi',
-    spanClass: 'sm:col-span-2',
   },
   {
     src: img('cinisi-4.jpg'),
@@ -153,7 +161,6 @@ export const cinisiPhotos: Photo[] = [
   {
     src: img('cinisi-3.jpg'),
     alt: 'Foto finale con i ragazzi e i docenti sul palco di Cinisi',
-    spanClass: 'sm:col-span-2',
   },
 ]
 
@@ -198,6 +205,7 @@ export const venues = [
 export const staffLeads = [
   {
     src: img('staff-mimmo-stroppiana.jpg'),
+    focus: 'object-top',
     alt: 'Mimmo Stroppiana, direttore del Teatro Homecoming Lab',
     name: 'Mimmo Stroppiana',
     role: 'Direttore LAB',
@@ -205,6 +213,8 @@ export const staffLeads = [
   },
   {
     src: img('staff-marta-alioto.jpg'),
+    // 633x1306, molto verticale: senza ancoraggio in alto si perde il volto.
+    focus: 'object-top',
     alt: 'Marta Alioto, vice direttrice del Teatro Homecoming Lab',
     name: 'Marta Alioto',
     role: 'Vice direttrice LAB',
@@ -232,7 +242,7 @@ export const email = 'teatrohomecoming@gmail.com'
  * Gruppi per il lightbox: le frecce scorrono le foto della stessa sezione,
  * quindi ogni gruppo raccoglie tutte le immagini che compaiono lì.
  */
-const bare = ({ src, alt }: { src: string; alt: string }): Photo => ({ src, alt })
+const bare = ({ src, alt, focus }: Photo): Photo => ({ src, alt, focus })
 
 export const labPhotos: Photo[] = labs.map(bare)
 export const honoraryGallery: Photo[] = [...honoraryMembers.map(bare), ...honoraryPhotos]

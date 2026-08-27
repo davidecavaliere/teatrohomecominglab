@@ -36,7 +36,7 @@ export default function PixelDiSeppia() {
                 key={photo.src}
                 group={pixelDiSeppiaPhotos}
                 index={index}
-                imgClassName="aspect-3/2 w-full object-cover transition-transform duration-700 hover:scale-[1.04]"
+                imgClassName="h-auto w-full transition-transform duration-700 hover:scale-[1.04]"
               />
             ))}
           </div>

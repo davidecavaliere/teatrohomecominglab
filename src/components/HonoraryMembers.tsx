@@ -21,13 +21,13 @@ export default function HonoraryMembers() {
             </article>
           ))}
         </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
+        <div className="mt-12 grid items-start gap-6 sm:grid-cols-2">
           {honoraryPhotos.map((photo, index) => (
             <PhotoButton
               key={photo.src}
               group={honoraryGallery}
               index={honoraryMembers.length + index}
-              imgClassName="aspect-3/2 w-full object-cover"
+              imgClassName="h-auto w-full"
             />
           ))}
         </div>

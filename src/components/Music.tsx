@@ -25,7 +25,7 @@ export default function Music() {
             group={musicGallery}
             index={musicPhotos.length}
             className="md:col-span-3"
-            imgClassName="aspect-16/9 w-full object-cover transition-transform duration-700 hover:scale-[1.04]"
+            imgClassName="h-auto w-full transition-transform duration-700 hover:scale-[1.04]"
           />
         </div>
       </div>
