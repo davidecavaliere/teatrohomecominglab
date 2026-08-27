@@ -61,7 +61,6 @@ export default function App() {
           meta="Foto degli spettacoli"
           intro="Corso Umberto 202/A: prove, saggi e spettacoli di fine anno. Un anno di lavoro raccontato dai nostri allievi e dai loro applausi."
           photos={cinisiPhotos}
-          columnsClass="sm:columns-2"
           borderTop
         />
         <Music />

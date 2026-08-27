@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { Photo } from '../data/site'
 import { useLightbox } from './Lightbox'
 
@@ -6,9 +7,12 @@ type Props = {
   index: number
   /** Classi extra sul bottone-contenitore. */
   className?: string
+  /** Dimensioni calcolate dal layout giustificato. */
+  style?: CSSProperties
   /**
    * Classi dell'immagine. Senza `aspect-*` la foto tiene le sue proporzioni
-   * naturali e non viene ritagliata: è così nelle gallerie a masonry.
+   * naturali; nelle righe giustificate riempie il contenitore, che è già
+   * stato dimensionato sulle proporzioni reali (quindi non ritaglia).
    */
   imgClassName?: string
   width?: number
@@ -20,6 +24,7 @@ export default function PhotoButton({
   group,
   index,
   className = '',
+  style,
   imgClassName = 'h-auto w-full',
   width,
   height,
@@ -32,6 +37,7 @@ export default function PhotoButton({
       type="button"
       onClick={() => open(group, index)}
       aria-label={`Ingrandisci: ${photo.alt}`}
+      style={style}
       className={`block w-full cursor-zoom-in overflow-hidden rounded-sm ring-1 ring-border transition-shadow duration-500 hover:ring-gold/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${className}`}
     >
       <img

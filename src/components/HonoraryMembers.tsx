@@ -1,4 +1,5 @@
 import { honoraryGallery, honoraryMembers, honoraryPhotos } from '../data/site'
+import JustifiedPhotos from './JustifiedPhotos'
 import PhotoButton from './PhotoButton'
 import SectionHeading from './SectionHeading'
 
@@ -21,16 +22,12 @@ export default function HonoraryMembers() {
             </article>
           ))}
         </div>
-        <div className="mt-12 grid items-start gap-6 sm:grid-cols-2">
-          {honoraryPhotos.map((photo, index) => (
-            <PhotoButton
-              key={photo.src}
-              group={honoraryGallery}
-              index={honoraryMembers.length + index}
-              imgClassName="h-auto w-full"
-            />
-          ))}
-        </div>
+        <JustifiedPhotos
+          photos={honoraryPhotos}
+          group={honoraryGallery}
+          indexOffset={honoraryMembers.length}
+          className="mt-12"
+        />
       </div>
     </section>
   )
