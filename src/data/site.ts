@@ -227,3 +227,26 @@ export const contacts = [
 ]
 
 export const email = 'teatrohomecoming@gmail.com'
+
+/*
+ * Gruppi per il lightbox: le frecce scorrono le foto della stessa sezione,
+ * quindi ogni gruppo raccoglie tutte le immagini che compaiono lì.
+ */
+const bare = ({ src, alt }: { src: string; alt: string }): Photo => ({ src, alt })
+
+export const labPhotos: Photo[] = labs.map(bare)
+export const honoraryGallery: Photo[] = [...honoraryMembers.map(bare), ...honoraryPhotos]
+export const vitranoGallery: Photo[] = [vitranoPhotos.portrait, ...vitranoPhotos.side]
+export const musicGallery: Photo[] = [...musicPhotos, musicEnsemble]
+export const staffPhotos: Photo[] = staffLeads.map(bare)
+
+/** Voci del menu: `id` è l'ancora della sezione corrispondente. */
+export const navLinks = [
+  { id: 'laboratori', label: 'Laboratori' },
+  { id: 'soci', label: 'Soci Onorari' },
+  { id: 'produzioni', label: 'Spettacoli' },
+  { id: 'musica', label: 'Musica' },
+  { id: 'sedi', label: 'Sedi' },
+  { id: 'staff', label: 'Staff' },
+  { id: 'contatti', label: 'Contatti' },
+]

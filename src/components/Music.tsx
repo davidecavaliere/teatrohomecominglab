@@ -1,4 +1,5 @@
-import { musicEnsemble, musicPhotos } from '../data/site'
+import { musicGallery, musicPhotos } from '../data/site'
+import PhotoButton from './PhotoButton'
 import SectionHeading from './SectionHeading'
 
 export default function Music() {
@@ -12,24 +13,20 @@ export default function Music() {
           scena.
         </p>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {musicPhotos.map((photo) => (
-            <div key={photo.src} className="overflow-hidden rounded-sm ring-1 ring-border">
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                loading="lazy"
-                className="aspect-3/4 w-full object-cover transition-transform duration-700 hover:scale-[1.04]"
-              />
-            </div>
-          ))}
-          <div className="overflow-hidden rounded-sm ring-1 ring-border md:col-span-3">
-            <img
-              src={musicEnsemble.src}
-              alt={musicEnsemble.alt}
-              loading="lazy"
-              className="aspect-16/9 w-full object-cover transition-transform duration-700 hover:scale-[1.04]"
+          {musicPhotos.map((photo, index) => (
+            <PhotoButton
+              key={photo.src}
+              group={musicGallery}
+              index={index}
+              imgClassName="aspect-3/4 w-full object-cover transition-transform duration-700 hover:scale-[1.04]"
             />
-          </div>
+          ))}
+          <PhotoButton
+            group={musicGallery}
+            index={musicPhotos.length}
+            className="md:col-span-3"
+            imgClassName="aspect-16/9 w-full object-cover transition-transform duration-700 hover:scale-[1.04]"
+          />
         </div>
       </div>
     </section>

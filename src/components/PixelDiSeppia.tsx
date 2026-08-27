@@ -1,4 +1,5 @@
 import { pixelDiSeppiaPhotos } from '../data/site'
+import PhotoButton from './PhotoButton'
 import SectionHeading from './SectionHeading'
 
 export default function PixelDiSeppia() {
@@ -30,15 +31,13 @@ export default function PixelDiSeppia() {
         </div>
         <div className="md:col-span-5">
           <div className="grid gap-6">
-            {pixelDiSeppiaPhotos.map((photo) => (
-              <div key={photo.src} className="overflow-hidden rounded-sm ring-1 ring-border">
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  loading="lazy"
-                  className="aspect-3/2 w-full object-cover transition-transform duration-700 hover:scale-[1.04]"
-                />
-              </div>
+            {pixelDiSeppiaPhotos.map((photo, index) => (
+              <PhotoButton
+                key={photo.src}
+                group={pixelDiSeppiaPhotos}
+                index={index}
+                imgClassName="aspect-3/2 w-full object-cover transition-transform duration-700 hover:scale-[1.04]"
+              />
             ))}
           </div>
         </div>

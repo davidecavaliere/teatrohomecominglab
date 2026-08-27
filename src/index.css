@@ -106,3 +106,76 @@
     transform: translateY(0);
   }
 }
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Chi ha ridotto le animazioni di sistema salta direttamente alla sezione. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Le ancore restano libere dalla topbar fissa. */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@layer components {
+  .lightbox::backdrop {
+    background-color: oklch(10% 0.03 268 / 0.94);
+    backdrop-filter: blur(2px);
+  }
+
+  .lightbox[open],
+  .lightbox[open]::backdrop {
+    animation: lightbox-in 0.25s ease-out both;
+  }
+
+  .lightbox-control {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 9999px;
+    background-color: oklch(16% 0.05 268 / 0.7);
+    color: var(--color-gold);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color 0.3s,
+      border-color 0.3s,
+      color 0.3s;
+  }
+
+  .lightbox-control:hover {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-primary-foreground);
+  }
+}
+
+/* Il documento non scorre dietro al lightbox aperto. */
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Aprire il lightbox nasconde la scrollbar: il gutter evita il salto di layout. */
+html {
+  scrollbar-gutter: stable;
+}

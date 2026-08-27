@@ -1,4 +1,5 @@
-import { vitranoPhotos } from '../data/site'
+import { vitranoGallery, vitranoPhotos } from '../data/site'
+import PhotoButton from './PhotoButton'
 import SectionHeading from './SectionHeading'
 
 export default function Vitrano() {
@@ -11,14 +12,11 @@ export default function Vitrano() {
       />
       <div className="grid gap-10 md:grid-cols-12 md:items-center">
         <div className="md:col-span-5">
-          <div className="overflow-hidden rounded-sm ring-1 ring-border">
-            <img
-              src={vitranoPhotos.portrait.src}
-              alt={vitranoPhotos.portrait.alt}
-              loading="lazy"
-              className="aspect-3/4 w-full object-cover"
-            />
-          </div>
+          <PhotoButton
+            group={vitranoGallery}
+            index={0}
+            imgClassName="aspect-3/4 w-full object-cover"
+          />
         </div>
         <div className="md:col-span-7">
           <p className="text-pretty leading-relaxed text-muted-foreground">
@@ -27,13 +25,12 @@ export default function Vitrano() {
             mestiere, esercizi condivisi e tanta ironia, per allievi grandi e piccoli.
           </p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
-            {vitranoPhotos.side.map((photo) => (
-              <img
+            {vitranoPhotos.side.map((photo, index) => (
+              <PhotoButton
                 key={photo.src}
-                src={photo.src}
-                alt={photo.alt}
-                loading="lazy"
-                className="aspect-3/4 w-full rounded-sm object-cover ring-1 ring-border"
+                group={vitranoGallery}
+                index={index + 1}
+                imgClassName="aspect-3/4 w-full object-cover"
               />
             ))}
           </div>

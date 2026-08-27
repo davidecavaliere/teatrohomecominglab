@@ -1,4 +1,5 @@
-import { staff, staffLeads } from '../data/site'
+import { staff, staffLeads, staffPhotos } from '../data/site'
+import PhotoButton from './PhotoButton'
 import SectionHeading from './SectionHeading'
 
 export default function Staff() {
@@ -7,16 +8,13 @@ export default function Staff() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading title="Organigramma & Staff" meta="Teatro Homecoming Lab" />
         <div className="grid gap-12 md:grid-cols-2">
-          {staffLeads.map((lead) => (
+          {staffLeads.map((lead, index) => (
             <article key={lead.name}>
-              <div className="overflow-hidden rounded-sm ring-1 ring-border">
-                <img
-                  src={lead.src}
-                  alt={lead.alt}
-                  loading="lazy"
-                  className="aspect-4/5 w-full object-cover"
-                />
-              </div>
+              <PhotoButton
+                group={staffPhotos}
+                index={index}
+                imgClassName="aspect-4/5 w-full object-cover"
+              />
               <h3 className="font-display mt-7 text-2xl">{lead.name}</h3>
               <p className="eyebrow mt-2 text-gold">{lead.role}</p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{lead.body}</p>
