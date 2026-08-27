@@ -8,7 +8,8 @@ export type Photo = {
   focus?: string
 }
 
-const img = (file: string) => `${import.meta.env.BASE_URL}images/${file}`
+// Fresh serve static/ dalla radice: le foto stanno in static/images.
+const img = (file: string) => `/images/${file}`
 
 export const hero = {
   image: img('hero-stage-CTG4be-j.jpg'),
@@ -25,7 +26,8 @@ export const labs = [
     alt: 'Laboratorio Teatro Kids',
     title: 'Teatro Kids',
     age: 'Dai 3 ai 12 anni',
-    body: 'Il gioco diventa scena. Corpo, voce e immaginazione per muovere i primi passi sul palco, senza timidezza.',
+    body:
+      'Il gioco diventa scena. Corpo, voce e immaginazione per muovere i primi passi sul palco, senza timidezza.',
   },
   {
     src: img('lab-teen.jpg'),
@@ -34,7 +36,8 @@ export const labs = [
     alt: 'Laboratorio Teatro Teen',
     title: 'Teatro Teen',
     age: 'Dai 13 ai 18 anni',
-    body: "Un percorso sull'identità: tecnica attoriale, improvvisazione e testo per trovare la propria voce.",
+    body:
+      "Un percorso sull'identità: tecnica attoriale, improvvisazione e testo per trovare la propria voce.",
   },
   {
     src: img('lab-adulti.jpg'),
@@ -43,7 +46,8 @@ export const labs = [
     alt: 'Laboratorio Adulti & Over',
     title: 'Adulti & Over',
     age: 'Fino ai 70 anni',
-    body: 'Il palcoscenico non ha età. Ricerca espressiva, ensemble e messa in scena per chi vuole tornare a giocare sul serio.',
+    body:
+      'Il palcoscenico non ha età. Ricerca espressiva, ensemble e messa in scena per chi vuole tornare a giocare sul serio.',
   },
 ]
 
@@ -53,7 +57,8 @@ export const honoraryMembers = [
     alt: 'Consegna della targa di socio onorario a Gianluca Iacono',
     name: 'Gianluca Iacono',
     role: 'Socio onorario',
-    body: 'Attore e doppiatore, tra le voci più riconoscibili del panorama italiano. Un incontro che ha lasciato il segno nella nostra comunità teatrale.',
+    body:
+      'Attore e doppiatore, tra le voci più riconoscibili del panorama italiano. Un incontro che ha lasciato il segno nella nostra comunità teatrale.',
   },
   {
     src: img('soci-94.jpg'),
@@ -61,7 +66,8 @@ export const honoraryMembers = [
     alt: 'Consegna della targa di socio onorario a Carlotta Proietti',
     name: 'Carlotta Proietti',
     role: 'Socia onoraria',
-    body: 'Attrice e regista, portatrice di una tradizione teatrale di famiglia che continua a ispirare i nostri allievi.',
+    body:
+      'Attrice e regista, portatrice di una tradizione teatrale di famiglia che continua a ispirare i nostri allievi.',
   },
 ]
 
@@ -83,7 +89,8 @@ export const pixelDiSeppiaPhotos: Photo[] = [
   },
   {
     src: img('pixel-seppia-diretta.jpg'),
-    alt: 'Pixel di Seppia 2025 - la scena della diretta social, tra microfono e laptop, sotto le luci blu',
+    alt:
+      'Pixel di Seppia 2025 - la scena della diretta social, tra microfono e laptop, sotto le luci blu',
   },
 ]
 

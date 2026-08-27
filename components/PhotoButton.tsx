@@ -1,6 +1,6 @@
-import type { CSSProperties } from 'react'
-import type { Photo } from '../data/site'
-import { useLightbox } from './Lightbox'
+import type { JSX } from 'preact'
+import type { Photo } from '../data/site.ts'
+import { useLightbox } from './Lightbox.tsx'
 
 type Props = {
   group: Photo[]
@@ -8,7 +8,7 @@ type Props = {
   /** Classi extra sul bottone-contenitore. */
   className?: string
   /** Dimensioni calcolate dal layout giustificato. */
-  style?: CSSProperties
+  style?: JSX.CSSProperties
   /**
    * Classi dell'immagine. Senza `aspect-*` la foto tiene le sue proporzioni
    * naturali; nelle righe giustificate riempie il contenitore, che è già
@@ -34,7 +34,7 @@ export default function PhotoButton({
 
   return (
     <button
-      type="button"
+      type='button'
       onClick={() => open(group, index)}
       aria-label={`Ingrandisci: ${photo.alt}`}
       style={style}
@@ -43,7 +43,7 @@ export default function PhotoButton({
       <img
         src={photo.src}
         alt={photo.alt}
-        loading="lazy"
+        loading='lazy'
         width={width}
         height={height}
         className={`${imgClassName}${photo.focus ? ` ${photo.focus}` : ''}`}

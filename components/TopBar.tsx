@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { hero, navLinks } from '../data/site'
+import { useEffect, useState } from 'preact/hooks'
+import { hero, navLinks } from '../data/site.ts'
 
 export default function TopBar() {
   const [scrolled, setScrolled] = useState(false)
@@ -8,10 +8,10 @@ export default function TopBar() {
 
   // La barra è trasparente sull'hero e prende fondo appena si scorre.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => setScrolled(globalThis.scrollY > 40)
     onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    globalThis.addEventListener('scroll', onScroll, { passive: true })
+    return () => globalThis.removeEventListener('scroll', onScroll)
   }, [])
 
   // Evidenzia la voce della sezione più in alto tra quelle visibili.
@@ -45,15 +45,15 @@ export default function TopBar() {
         scrolled || menuOpen ? 'border-b border-border bg-background/85 backdrop-blur-md' : ''
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
-        <a href="#top" className="flex items-center gap-3" aria-label="Torna all'inizio">
-          <img src={hero.logo} alt="" width={40} height={40} className="w-9" />
-          <span className="font-display hidden text-sm tracking-wide sm:inline">
+      <div className='mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4'>
+        <a href='#top' className='flex items-center gap-3' aria-label="Torna all'inizio">
+          <img src={hero.logo} alt='' width={40} height={40} className='w-9' />
+          <span className='font-display hidden text-sm tracking-wide sm:inline'>
             Teatro Homecoming Lab
           </span>
         </a>
 
-        <nav aria-label="Sezioni del sito" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label='Sezioni del sito' className='hidden items-center gap-7 lg:flex'>
           {navLinks.map((link) => (
             <a
               key={link.id}
@@ -67,42 +67,42 @@ export default function TopBar() {
         </nav>
 
         <button
-          type="button"
+          type='button'
           onClick={() => setMenuOpen((open) => !open)}
           aria-expanded={menuOpen}
-          aria-controls="menu-mobile"
+          aria-controls='menu-mobile'
           aria-label={menuOpen ? 'Chiudi il menu' : 'Apri il menu'}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-gold transition-colors duration-300 hover:border-gold/60 lg:hidden"
+          className='flex h-10 w-10 items-center justify-center rounded-full border border-border text-gold transition-colors duration-300 hover:border-gold/60 lg:hidden'
         >
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none">
-            {menuOpen ? (
-              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.5" />
-            ) : (
-              <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" strokeWidth="1.5" />
-            )}
+          <svg viewBox='0 0 20 20' width='18' height='18' aria-hidden='true' fill='none'>
+            {menuOpen
+              ? <path d='M5 5l10 10M15 5L5 15' stroke='currentColor' strokeWidth='1.5' />
+              : <path d='M3 6h14M3 10h14M3 14h14' stroke='currentColor' strokeWidth='1.5' />}
           </svg>
         </button>
       </div>
 
-      {menuOpen ? (
-        <nav
-          id="menu-mobile"
-          aria-label="Sezioni del sito"
-          className="flex flex-col gap-5 border-t border-border px-6 pb-8 pt-6 lg:hidden"
-        >
-          {navLinks.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              onClick={() => setMenuOpen(false)}
-              aria-current={active === link.id ? 'true' : undefined}
-              className={linkClass(link.id)}
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-      ) : null}
+      {menuOpen
+        ? (
+          <nav
+            id='menu-mobile'
+            aria-label='Sezioni del sito'
+            className='flex flex-col gap-5 border-t border-border px-6 pb-8 pt-6 lg:hidden'
+          >
+            {navLinks.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                onClick={() => setMenuOpen(false)}
+                aria-current={active === link.id ? 'true' : undefined}
+                className={linkClass(link.id)}
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        )
+        : null}
     </header>
   )
 }

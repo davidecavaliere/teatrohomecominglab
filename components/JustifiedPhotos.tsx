@@ -1,7 +1,7 @@
-import { useLayoutEffect, useRef, useState } from 'react'
-import type { Photo } from '../data/site'
-import { photoSizes } from '../data/photo-sizes'
-import PhotoButton from './PhotoButton'
+import { useLayoutEffect, useRef, useState } from 'preact/hooks'
+import type { Photo } from '../data/site.ts'
+import { photoSizes } from '../data/photo-sizes.ts'
+import PhotoButton from './PhotoButton.tsx'
 
 /** Corrisponde a gap-6 (1.5rem). */
 const GAP = 24
@@ -75,9 +75,7 @@ function buildRows(photos: Photo[], width: number, target: number): Row[] {
     // Valvola di sicurezza: una riga assurdamente alta (tipicamente una foto
     // verticale sola) resta al target con larghezze fisse, senza ritaglio.
     rows.push(
-      height > maxHeight
-        ? { items, height: target, fill: false }
-        : { items, height, fill: true },
+      height > maxHeight ? { items, height: target, fill: false } : { items, height, fill: true },
     )
   }
 
@@ -125,7 +123,7 @@ export default function JustifiedPhotos({
       {rows.map((row) => (
         <div
           key={row.items.map((item) => item.index).join('-')}
-          className="flex gap-6"
+          className='flex justify-center gap-6'
           style={{ height: row.height }}
         >
           {row.items.map(({ photo, index }) => (
@@ -133,15 +131,13 @@ export default function JustifiedPhotos({
               key={photo.src}
               group={group}
               index={indexOffset + index}
-              className="h-full"
+              className='h-full'
               // Le righe piene crescono in proporzione, così il bordo destro
               // cade esatto; quelle clampate usano larghezze fisse.
-              style={
-                row.fill
-                  ? { flexGrow: ratioOf(photo), flexBasis: 0 }
-                  : { width: row.height * ratioOf(photo), flexShrink: 0 }
-              }
-              imgClassName="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.04]"
+              style={row.fill
+                ? { flexGrow: ratioOf(photo), flexBasis: 0 }
+                : { width: row.height * ratioOf(photo), flexShrink: 0 }}
+              imgClassName='h-full w-full object-cover transition-transform duration-700 hover:scale-[1.04]'
             />
           ))}
         </div>

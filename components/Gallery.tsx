@@ -1,6 +1,6 @@
-import type { Photo } from '../data/site'
-import JustifiedPhotos from './JustifiedPhotos'
-import SectionHeading from './SectionHeading'
+import type { Photo } from '../data/site.ts'
+import JustifiedPhotos from './JustifiedPhotos.tsx'
+import SectionHeading from './SectionHeading.tsx'
 
 type Props = {
   id: string
@@ -30,12 +30,14 @@ export default function Gallery({
   return (
     <section
       id={id}
-      className={`${borderTop ? 'border-t border-border ' : ''}mx-auto max-w-6xl px-6 py-24 sm:py-32`}
+      className={`${
+        borderTop ? 'border-t border-border ' : ''
+      }mx-auto max-w-6xl px-6 py-24 sm:py-32`}
     >
       <SectionHeading title={title} meta={meta} compact />
-      {intro ? (
-        <p className="max-w-2xl text-pretty leading-relaxed text-muted-foreground">{intro}</p>
-      ) : null}
+      {intro
+        ? <p className='max-w-2xl text-pretty leading-relaxed text-muted-foreground'>{intro}</p>
+        : null}
       <JustifiedPhotos
         photos={photos}
         targetHeight={targetHeight}
