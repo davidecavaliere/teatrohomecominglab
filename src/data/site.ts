@@ -5,7 +5,7 @@ export type Photo = {
   spanClass?: string
 }
 
-const img = (file: string) => `/images/${file}`
+const img = (file: string) => `${import.meta.env.BASE_URL}images/${file}`
 
 export const hero = {
   image: img('hero-stage-CTG4be-j.jpg'),
